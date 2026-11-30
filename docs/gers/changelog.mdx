@@ -33,7 +33,7 @@ The changelog covers all six themes and every type within them, including the `b
 | Column | Type | Description |
 | ------ | ---- | ----------- |
 | `id` | string | The feature's identifier. For the feature types in the [GERS registry](../registry) this is a GERS ID. For everything else, including the whole `base` theme, it is an identifier with no stability commitment behind it. |
-| `bbox` | struct of float | Bounding box, for spatial filtering. |
+| `bbox` | struct of double | Bounding box, for spatial filtering. |
 | `columns_changed` | array of string | The top-level column names that differ from the previous release, such as `geometry`, `names` or `taxonomy`. Populated only on `data_changed` rows, and never lists a column that was not compared. |
 | `theme`, `type`, `change_type` | string | Partition keys, present in the path rather than in the file. |
 
