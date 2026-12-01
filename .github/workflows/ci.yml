@@ -48,7 +48,11 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version-file: package.json
+          # Pinned to Node 24. pa11y-ci installs Puppeteer 24, whose Chrome
+          # download stops unzipping early on Node 26, so pa11y cannot find
+          # the browser (puppeteer/puppeteer#15573). Go back to
+          # node-version-file once pa11y uses Puppeteer 25.
+          node-version: 24
 
       - name: Configure sustainable npm
         uses: lowlydba/sustainable-npm@4cc1da285e5a589a7b3816122f791c21ec6ff3e6 # v4.0.0
