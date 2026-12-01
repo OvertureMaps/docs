@@ -35,7 +35,7 @@ Overture publishes identifiers for every feature in every theme. Only some of th
 | `last_seen` | string | The most recent release containing the ID. |
 | `last_changed` | string | The most recent release in which the feature changed, taken from the changelog. |
 | `path` | string | Path to the Parquet file holding the feature, relative to the release root. Null when the ID is not in the current release. |
-| `bbox` | struct of float | Bounding box of the feature. Null when the ID is not in the current release. |
+| `bbox` | struct of double | Bounding box of the feature. Null when the ID is not in the current release. |
 
 ### `first_seen` is not the age of the feature
 
