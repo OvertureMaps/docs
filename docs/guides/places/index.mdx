@@ -22,24 +22,24 @@ import BaseLandMountainsQuery from '!!raw-loader!@site/src/queries/duckdb/base_l
 
 The Overture places theme contains tens of millions of point representations of real-world entities: schools, businesses, hospitals, religious organizations, landmarks, mountain peaks, and much more. The theme is published under the [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/) and [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) licenses. It contains no OpenStreetMap data and carries none of the share-alike obligations of the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/).
 
-| ![Overture places theme coverage](/img/places/places-nov-coverage.png) |
+| ![Overture places theme coverage](/img/places/places-dec-coverage.png) |
 |:--:|
-| *Overture places data, November 2026* |
+| *Overture places data, December 2026* |
 
-| Sources | License | feature count, November 2026 |
+| Sources | License | feature count, December 2026 |
 | --- | --- | --- |
-| AllThePlaces, Overture | CC0-1.0              | 1,968,245    |
-| Birdeye, Overture      | CDLA-Permissive-2.0  | 11,850       |
-| BrightQuery, Overture  | CDLA-Permissive-2.0  | 16,774,347   |
-| DAC, Overture          | CDLA-Permissive-2.0  | 148,578      |
-| Foursquare, Overture   | Apache-2.0           | 3,610,878    |
-| Krick, Overture        | CDLA-Permissive-2.0  | 13,168       |
-| Microsoft, Overture    | CDLA-Permissive-2.0  | 5,855,583    |
-| OpenTravel, Overture   | CDLA-Permissive-2.0  | 2,724        |
-| PinMeTo, Overture      | CDLA-Permissive-2.0  | 150,879      |
-| RenderSEO, Overture    | CDLA-Permissive-2.0  | 2,396        |
-| Uberall, Overture      | CDLA-Permissive-2.0  | 491,470      |
-| meta, Overture         | CDLA-Permissive-2.0  | 61,265,630   |
+| AllThePlaces, Overture | CC0-1.0              | 2,060,878    |
+| Birdeye, Overture      | CDLA-Permissive-2.0  | 11,227       |
+| BrightQuery, Overture  | CDLA-Permissive-2.0  | 17,028,223   |
+| DAC, Overture          | CDLA-Permissive-2.0  | 144,865      |
+| Foursquare, Overture   | Apache-2.0           | 10,301,987   |
+| Krick, Overture        | CDLA-Permissive-2.0  | 12,951       |
+| Microsoft, Overture    | CDLA-Permissive-2.0  | 5,770,065    |
+| OpenTravel, Overture   | CDLA-Permissive-2.0  | 2,643        |
+| PinMeTo, Overture      | CDLA-Permissive-2.0  | 161,339      |
+| RenderSEO, Overture    | CDLA-Permissive-2.0  | 2,208        |
+| Uberall, Overture      | CDLA-Permissive-2.0  | 552,612      |
+| meta, Overture         | CDLA-Permissive-2.0  | 62,973,408   |
 
 Overture defines a place as a *concrete, physically identifiable, stationary destination in a publicly observable space*. The [next section](#what-is-a-place) unpacks that definition and how it draws the line between places and Overture's other themes.
 
@@ -182,22 +182,22 @@ The structured `hierarchy` property is designed to support robust aggregation lo
 
 ### Top-level category counts
 
-| Top Level Taxonomy | feature count, November 2026 |
+| Top Level Taxonomy | feature count, December 2026 |
 | --- | --- |
-| Services and Business     | 24,235,411    |
-| Shopping                  | 15,583,243    |
-| Food and Drink            | 11,273,357    |
-| Health Care               | 6,058,619     |
-| Lifestyle Services        | 5,633,614     |
-| Travel and Transportation | 4,677,788     |
-| Education                 | 3,904,322     |
-| Cultural and Historic     | 3,337,477     |
-| Sports and Recreation     | 3,320,042     |
-| Lodging                   | 3,138,533     |
-| Community and Government  | 3,022,233     |
-| Arts and Entertainment    | 1,883,533     |
-| Geographic Entities       | 1,045,956     |
-| Uncategorized             | 3,181,617     |
+| Services and Business     | 26,451,123    |
+| Shopping                  | 17,050,638    |
+| Food and Drink            | 12,838,571    |
+| Health Care               | 6,801,619     |
+| Lifestyle Services        | 6,103,097     |
+| Travel and Transportation | 5,057,779     |
+| Education                 | 4,251,995     |
+| Sports and Recreation     | 3,577,705     |
+| Cultural and Historic     | 3,516,368     |
+| Lodging                   | 3,414,793     |
+| Community and Government  | 3,259,497     |
+| Arts and Entertainment    | 2,063,693     |
+| Geographic Entities       | 1,090,493     |
+| Uncategorized             | 3,545,026     |
 
 ### Provider category mappings
 
@@ -361,7 +361,7 @@ The places theme has wide coverage and many of the place point features have add
 <TabItem value="Compare with the base theme" label="Compare with the base theme" default>
 Some real-world entities appear in more than one Overture theme. Mountains are a good example: the places theme carries them as destinations with names, categories, and GERS IDs, while the base theme's land type carries them as OSM-derived physical features.
 
-Count mountains in places (139,062 in the November 2026 release):
+Count mountains in places (130,473 in the December 2026 release):
 
 <QueryBuilder query={PlacesMountainsQuery}></QueryBuilder>
 
