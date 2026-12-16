@@ -10,14 +10,14 @@ import QueryBuilder from '@site/src/components/queryBuilder';
 
 ## Overview
 
-**The `2026-12-16.0` release of Overture data and `v2.1.0` of the Overture schema are now available.** Places grew 9.7% to 99.0 million features, led by Foursquare after Overture replaced its Foursquare ingest filter with a quality scorecard. The `bbox` struct in every theme now uses the GeoParquet 1.1 field order.
+**The `2026-12-16.0` release of Overture data and `v2.1.0` of the Overture schema are now available.** Places grew 9.7% to 99.0 million features, led by Foursquare after Overture replaced its Foursquare ingest filter with a quality scorecard. The `bbox` struct in every theme now uses the [GeoParquet 1.1](https://geoparquet.org/releases/v1.1.0/) field order.
 
 You can access the datasets, changelog, GERS registry, bridge files, and PMTiles on AWS and Azure at the paths listed below.
 
 
 ## Breaking Changes
 
-- **bbox** (all themes): Overture now writes the `bbox` struct fields in GeoParquet 1.1 order, `xmin, ymin, xmax, ymax`; previous releases used `xmin, xmax, ymin, ymax`. Field names, types, and values are unchanged, so reading `bbox` fields by name is not affected. Reading the struct by position, for example `SELECT bbox.*`, `UNNEST(bbox)`, or a positional union across releases, is affected. The data changelog and GERS registry use the same order.
+- **bbox** (all themes): Overture now writes the `bbox` struct fields in [GeoParquet 1.1](https://geoparquet.org/releases/v1.1.0/) order, `xmin, ymin, xmax, ymax`; previous releases used `xmin, xmax, ymin, ymax`. Field names, types, and values are unchanged, so reading `bbox` fields by name is not affected. Reading the struct by position, for example `SELECT bbox.*`, `UNNEST(bbox)`, or a positional union across releases, is affected. The data changelog and GERS registry use the same order.
 
 
 ## Getting the data and release artifacts
