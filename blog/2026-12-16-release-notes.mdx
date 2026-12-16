@@ -1,0 +1,203 @@
+---
+title: 2026-12-16 release notes
+tags:
+  - releases
+---
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import QueryBuilder from '@site/src/components/queryBuilder';
+
+
+## Overview
+
+**The `2026-12-16.0` release of Overture data and `v2.1.0` of the Overture schema are now available.** Places grew 9.7% to 99.0 million features, led by Foursquare after Overture replaced its Foursquare ingest filter with a quality scorecard. The `bbox` struct in every theme now uses the [GeoParquet 1.1](https://geoparquet.org/releases/v1.1.0/) field order.
+
+You can access the datasets, changelog, GERS registry, bridge files, and PMTiles on AWS and Azure at the paths listed below.
+
+
+## Breaking Changes
+
+- **bbox** (all themes): Overture now writes the `bbox` struct fields in [GeoParquet 1.1](https://geoparquet.org/releases/v1.1.0/) order, `xmin, ymin, xmax, ymax`; previous releases used `xmin, xmax, ymin, ymax`. Field names, types, and values are unchanged, so reading `bbox` fields by name is not affected. Reading the struct by position, for example `SELECT bbox.*`, `UNNEST(bbox)`, or a positional union across releases, is affected. The data changelog and GERS registry use the same order.
+
+
+## Getting the data and release artifacts
+
+You can access this month's data and release artifacts by following the process outlined in our [docs](/getting-data). We encourage you to ask questions and provide feedback on the Overture Maps [Discussion forum on GitHub](https://github.com/orgs/OvertureMaps/discussions). You can also file issues and report bugs in our [data](https://github.com/OvertureMaps/data/issues) and [schema](https://github.com/OvertureMaps/schema/issues) repositories. If you have a suggestion for a new dataset or if you have data you'd like to contribute to Overture, you can email us at community@overturemaps.org. We'd love to hear from you.
+
+
+### Release data
+
+**Microsoft Azure:**
+```
+https://overturemapswestus2.blob.core.windows.net/release/2026-12-16.0/
+```
+
+**Amazon S3:**
+```
+s3://overturemaps-us-west-2/release/2026-12-16.0/
+```
+
+### Data changelog
+
+**Microsoft Azure:**
+```
+https://overturemapswestus2.blob.core.windows.net/changelog/2026-12-16.0/
+```
+
+**Amazon S3:**
+```
+s3://overturemaps-us-west-2/changelog/2026-12-16.0/
+```
+
+### Bridge files
+
+**Microsoft Azure:**
+```
+https://overturemapswestus2.blob.core.windows.net/bridgefiles/2026-12-16.0/
+```
+
+**Amazon S3:**
+```
+s3://overturemaps-us-west-2/bridgefiles/2026-12-16.0/
+```
+
+### GERS registry
+
+**Microsoft Azure:**
+```
+https://overturemapswestus2.blob.core.windows.net/registry/
+```
+
+**Amazon S3:**
+```
+s3://overturemaps-us-west-2/registry/
+```
+
+### PMTiles
+
+**Amazon S3:**
+```
+s3://overturemaps-extras-us-west-2/tiles/2026-12-16.0/
+```
+
+{/* truncate */}
+
+
+## Theme-specific updates
+
+:::info
+The base, buildings, divisions, places, and transportation themes are in GA. The addresses theme is in alpha.
+:::
+
+### Addresses
+
+Addresses are stable this release.
+
+- Address count went from 475,239,461 to 475,287,173, an increase of 0.01%.
+- ID churn is 0.11%, with 273,371 addresses added and 225,659 removed.
+
+### Base
+
+- OSM Cut-Off Date: `2026-12-04`
+
+- Feature counts by type:
+
+| Type | Count | Change |
+|---|---|---|
+| infrastructure | 161,533,990 | +0.69% |
+| land_cover | 123,302,114 | 0.00% |
+| land | 78,396,623 | +1.14% |
+| water | 67,609,125 | +0.70% |
+| land_use | 57,251,931 | +0.71% |
+| bathymetry | 407,277 | 0.00% |
+
+### Buildings
+
+- OSM Cut-Off Date: `2026-12-04`
+
+- Building count grew from 2,544,125,628 to 2,545,042,161, an increase of 0.04%. Building parts grew from 4,669,725 to 4,771,700, an increase of 2.18%.
+
+| Source | Building Count | Change |
+|---|---|---|
+| Google Open Buildings | 898,690,625 | -0.06% |
+| OpenStreetMap | 714,375,390 | +0.38% |
+| Microsoft ML Buildings | 687,380,553 | -0.15% |
+| Zenodo (doi:10.5281/zenodo.8174931) | 211,998,912 | -0.03% |
+| Esri Community Maps | 20,385,274 | -0.39% |
+| Instituto Geográfico Nacional (España) | 12,195,310 | -0.49% |
+| City of Vancouver | 16,097 | -0.48% |
+
+### Divisions
+
+- OSM Cut-Off Date: `2026-11-09`
+
+- No changes, re-promoted the data from the November release.
+
+### Places
+
+Places grew 9.66% this release, led by Foursquare after Overture changed how it filters Foursquare records.
+
+- Place count grew from 90,295,748 to 99,022,406, an increase of 9.66%.
+- Meta places grew from 61,265,630 to 62,973,408, Uberall places grew from 491,470 to 552,612, and PinMeTo places grew from 150,879 to 161,339, an increase of 6.93%.
+- Places marked `open` grew 1.20%, from 28,660,871 to 29,003,526.
+
+| Top Level Taxonomy | Count |
+|---|---|
+| Services and Business | 26,451,123 |
+| Shopping | 17,050,638 |
+| Food and Drink | 12,838,571 |
+| Health Care | 6,801,619 |
+| Lifestyle Services | 6,103,097 |
+| Travel and Transportation | 5,057,779 |
+| Education | 4,251,995 |
+| Sports and Recreation | 3,577,705 |
+| Cultural and Historic | 3,516,368 |
+| Lodging | 3,414,793 |
+| Community and Government | 3,259,497 |
+| Arts and Entertainment | 2,063,693 |
+| Geographic Entities | 1,090,493 |
+| Uncategorized | 3,545,026 |
+
+### Transportation
+
+- OSM Cut-Off Date: `2026-12-04`
+
+| Dataset | Feature Count | Length (km) |
+|---|---|---|
+| OpenStreetMap | 772,258,639 | 95,500,365 |
+| TomTom | 11,713,194 | 2,139,380 |
+
+| Subtype | Length (km) |
+|---|---|
+| road | 94,133,426 |
+| rail | 2,900,148 |
+| water | 606,171 |
+
+#### Change Summary
+
+##### Count Changes
+
+| Dataset | Type | Diff | Diff (%) |
+|---|---|---|---|
+| OpenStreetMap | connector | 2,092,063 | 0.49% |
+| OpenStreetMap | segment | 1,059,402 | 0.31% |
+| TomTom | segment | 291,419 | 2.55% |
+
+##### Length Changes
+
+| Subtype | Diff (km) | Diff (%) |
+|---|---|---|
+| road | 259,925 | 0.28% |
+| rail | 7,950 | 0.27% |
+| water | 5,796 | 0.97% |
+
+- GERS churn is low, at 0.75% for connectors and 0.86% for segments.
+
+
+## Schema changelog
+
+The changelog for Overture schema `v2.1.0` is [here](https://github.com/OvertureMaps/schema/releases/tag/overture-schema-v2.1.0).
+
+## Attribution
+
+You'll find information about attribution and licensing [here](/attribution).
