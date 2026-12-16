@@ -1,0 +1,114 @@
+---
+title: 2026-12-16 release notes
+tags:
+  - releases
+---
+
+## Overview
+
+This is a monthly full-data release across all six Overture themes:
+Addresses, Base, Buildings, Divisions, Places, and Transportation. Compared
+to the previous published release, the combined feature count across all
+themes grew from 4,386,384,111 to 4,402,486,276, an increase of 16,102,165
+features (+0.37 percent).
+
+All six themes were rebuilt on schema version 2.1.0 (up from 2.0.0 in the
+previous release). Field names and field types are unchanged, but the
+nested `bbox` struct's internal field order changed in every theme and
+type, from (xmin, xmax, ymin, ymax) to (xmin, ymin, xmax, ymax). This is a
+breaking change for any application that reads `bbox` fields by position
+rather than by field name: those readers will silently get scrambled
+bounds. Applications should access `bbox` fields by name, not position.
+
+Most of this release's growth comes from routine incremental data
+refreshes, chiefly from OpenStreetMap. The one outsized change is in
+Places, which grew nearly 10 percent on the strength of two provider
+source refreshes (Foursquare and Meta). Divisions is unchanged this cycle.
+Details for each theme follow below.
+
+### Addresses
+
+| Type    | Previous count | New count   | Change  | Change % |
+|---------|----------------:|------------:|--------:|---------:|
+| address | 475,239,461     | 475,287,173 | +47,712 | +0.01%   |
+
+Addresses were essentially stable this release. A small number of records
+were added and a similar small number removed, consistent with ordinary
+source corrections; no structural or attribute-level changes were recorded
+for this theme this cycle.
+
+### Base
+
+| Type           | Previous count | New count   | Change     | Change % |
+|----------------|----------------:|------------:|-----------:|---------:|
+| bathymetry     | 407,277         | 407,277     | 0          | 0.00%    |
+| infrastructure | 160,422,524     | 161,533,990 | +1,111,466 | +0.69%   |
+| land           | 77,516,732      | 78,396,623  | +879,891   | +1.14%   |
+| land_cover     | 123,302,114     | 123,302,114 | 0          | 0.00%    |
+| land_use       | 56,848,786      | 57,251,931  | +403,145   | +0.71%   |
+| water          | 67,137,224      | 67,609,125  | +471,901   | +0.70%   |
+
+Infrastructure, land, land_use, and water are sourced from OpenStreetMap
+and grew modestly, in line with a routine OpenStreetMap refresh (the
+OpenStreetMap snapshot used for this release moved from November 6, 2026
+to December 4, 2026). Land_cover, sourced from ESA WorldCover, and
+bathymetry, sourced from ETOPO/GLOBathy, show no net count change this
+cycle; bathymetry had geometry-only revisions on a small number of
+existing features, with no features added or removed.
+
+### Buildings
+
+| Type          | Previous count | New count     | Change    | Change % |
+|---------------|----------------:|--------------:|----------:|---------:|
+| building      | 2,544,125,628   | 2,545,042,161 | +916,533  | +0.04%   |
+| building_part | 4,669,725       | 4,771,700     | +101,975  | +2.18%   |
+
+The net change in building count reflects offsetting movement across
+multiple providers: OpenStreetMap contributed +2,683,107 buildings, while
+Microsoft ML Buildings (-1,004,228), Google Open Buildings (-569,620),
+Esri Community Maps (-79,246), Instituto Geografico Nacional de Espana
+(-59,667), a Zenodo-hosted building dataset (-53,736), and City of
+Vancouver (-77) each contributed fewer buildings than in the previous
+release. Building_part, sourced solely from OpenStreetMap, grew by
+101,975 (+2.18%). Attribute updates this cycle most often touched
+geometry, class, subtype, height, and number of floors.
+
+### Divisions
+
+| Type              | Previous count | New count | Change | Change % |
+|-------------------|----------------:|----------:|-------:|---------:|
+| division          | 4,714,501       | 4,714,501 | 0      | 0.00%    |
+| division_area     | 1,087,919       | 1,087,919 | 0      | 0.00%    |
+| division_boundary | 87,523          | 87,523    | 0      | 0.00%    |
+
+No change in division, division area, or division boundary counts this
+release; Divisions data matches the previous release.
+
+### Places
+
+| Type  | Previous count | New count  | Change     | Change % |
+|-------|----------------:|-----------:|-----------:|---------:|
+| place | 90,295,748      | 99,022,406 | +8,726,658 | +9.66%   |
+
+Places growth was driven almost entirely by two provider source
+refreshes: Foursquare Open Places (+6,691,109 places), whose source
+snapshot was refreshed from April 2026 to November 2026, and Meta
+(+1,707,778 places), whose source snapshot was refreshed from early
+November 2026 to early December 2026 as part of its routine monthly
+cadence. Both are intentional source refreshes rather than data quality
+issues. Beyond the new places added, roughly a fifth of places that
+existed in the previous release had at least one attribute updated this
+cycle, most commonly geometry, addresses, taxonomy, websites, and names.
+
+### Transportation
+
+| Type      | Previous count | New count   | Change     | Change % |
+|-----------|----------------:|------------:|-----------:|---------:|
+| connector | 425,897,510     | 427,989,573 | +2,092,063 | +0.49%   |
+| segment   | 354,631,439     | 355,982,260 | +1,350,821 | +0.38%   |
+
+Connector and segment growth continues a routine, multi-release trend of
+incremental OpenStreetMap refresh (the same snapshot move from November
+6, 2026 to December 4, 2026 noted in Base). Attribute updates this cycle
+most often touched geometry and connectors, along with road surface,
+names, and access restrictions on segments.
