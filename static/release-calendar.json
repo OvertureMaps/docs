@@ -216,7 +216,7 @@
     {
       "date": "2026-12-16",
       "dataVersion": "2026-12-16.0",
-      "schemaVersion": null,
+      "schemaVersion": "v2.1.0",
       "majorChangeMonth": true
     },
     {
