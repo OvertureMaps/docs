@@ -240,6 +240,8 @@ Each provider feed passes through a four-stage pipeline on its way into the corp
    - spatial distance and spatial context (how distinctive a name is within its local area).
 4. **Clustering and promotion.** Pairs the model scores as matches are grouped into clusters, resolving chains of matches into a single entity (if record *a* matches record *b* and record *c* matches record *b*, all three form one cluster). Each cluster becomes a single place in the released dataset, following the merging rule above: the record from the source with the highest match count in the cluster is promoted, and its GERS ID carries the cluster's identity forward across releases.
 
+For the rules used to label whether two place records refer to the same real-world place, see the [Places Labeling Guide](./labeling-guide).
+
 ### How matching quality is measured and improved
 
 The matching model is trained and evaluated on a large set of human- and LLM-generated match labels sampled across providers, countries, and categories. Human labels come from an in-house Overture labeling team working with purpose-built pairwise labeling and QA tools. Because human labeling is slow and costly, Overture also generates labels at scale with LLMs, using an iteratively optimized prompt built around an evidence hierarchy (functional identity, phone, name uniqueness and distance, and supporting signals such as website, category, and brand). In production, two independent models label each pair; agreements are accepted automatically and disagreements go to human review, which keeps accuracy high while automating the large majority of labeling work.

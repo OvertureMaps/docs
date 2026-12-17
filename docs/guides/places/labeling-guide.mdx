@@ -1,0 +1,114 @@
+---
+title: Places Labeling Guide
+description: Guidelines and examples for labeling pairs of place records in Overture Maps
+displayed_sidebar: docs
+---
+
+# Places Labeling Guide
+
+This guide explains how to label places data for the Overture Maps Foundation. A **place** is what people mean in the real world when they name, visit, or search for a location; a **record** is a data entry describing it.
+
+Given **Record A** and **Record B**, your job is to decide whether they refer to the **same place**. Always take all available attributes of both records into account (such as name, address, coordinate, phone, website, brand, taxonomy, emails, and socials) when deciding. Put reality first and trust your judgement.
+
+## The pair labels
+
+Pick **one** label per pair (order of Record A and Record B does not matter):
+
+| Pair label | When to pick it |
+| --- | --- |
+| **Match** | Both records, A and B, refer to the same place (open, temporarily closed, or permanently closed). |
+| **No match** | The records refer to two different places (including when one permanently closed and a different place took over). |
+| **Renamed / Rebranded** | Confirmed same place at the same address under a new name or brand. |
+| **Moved** | Confirmed same place before and after relocating to a new address. |
+| **Unsure** | Missing detail or not enough evidence to tell after looking it up (for example, a vague record like *"Zapatería"* (Spanish for "shoe shop") or an unconfirmed change). |
+
+## How to decide
+
+Key rule: **whenever something looks off, vague, or outdated, look it up and confirm what exists in reality.**
+
+![How to decide on a pair](/img/places/labeling-guide-flow.png)
+
+- **Wrong details are fine.** Typos, a slightly shifted coordinate, an old phone number, or an odd taxonomy do not stop a **Match** when both records clearly refer to the same place.
+- **Changes over time.** Same place temporarily or permanently closed → **Match**. A closed place replaced by a different place (including an acquisition that feels like a new place) → **No match**. A confirmed rename/rebrand or move of the same place (even under new ownership, if the place itself feels the same) → **Renamed / Rebranded** or **Moved** directly (do not pick **Unsure**); unconfirmed → **Unsure**.
+- **Vague, sparse, or conflicting details.** Even with vague, sparse, or slightly conflicting details, pick **Match** if both records clearly refer to **one single real place**. If a vague record is missing detail and could fit several real places (like two shoe shops at the same address), pick **Unsure**. If a record is a corrupted mix of details from two different places, pick **No match**.
+- **Trust your judgement (especially on taxonomy).** We do not give a rigid rulebook for which fields matter most. Taxonomy is generally unreliable and usually should not block a **Match**, except when it is the key clue telling two different places apart (for example, a gas station vs. a convenience store). Spelling tweaks, word order, and translations into another language are still the same place.
+- **Records for places that do not exist ("junk").** Occasionally a record does not refer to any real place (past or present), whether it is obvious gibberish (like *Xyz 999 Test*) or a normal-looking name and address that never existed. Treat these like any other pair: if both records clearly match each other, pick **Match**; if they do not (including when only one of them exists in reality), pick **No match**. If shared details like phone and website make an undocumented rename or move plausible, pick **Unsure** instead.
+
+## Examples
+
+![Six tricky cases at a glance](/img/places/labeling-guide-cases.png)
+
+### 1. Names, languages, and minor errors
+
+Minor differences in spelling, language, or individual fields still match when both records refer to one real place. Two open branches do not.
+
+| Record A | Record B | What exists in reality | Label |
+| --- | --- | --- | --- |
+| *minuteKey*, King Rd 1625 | *Minute Key*, King Rd 1625 | Same kiosk, capitalization and spacing differ | **Match** |
+| *Grand Cafe*, Main St 12 | *Cafe Grand*, Main St 12 | Same cafe, swapped word order | **Match** |
+| *Statue of Liberty* | *Freiheitsstatue* | Same landmark in German | **Match** |
+| *Armazém Conveniência*, Av. São José 2 | *Armazém Conveniência e Disk Gás Itaporã*, Av. São José 2 | Same shop, shorter vs. fuller name | **Match** |
+| *Warung Sari*, Jl. Melati 12 | *Sari Kitchen*, Jl. Melati 21 | One restaurant at No. 12; No. 21 is a house-number typo on the same street | **Match** |
+| *Starbucks*, King Rd 1625 | *Starbucks*, Main St 20 | Two different branches, both open | **No match** |
+
+### 2. Changes over time
+
+Same place (temporarily or permanently closed) → **Match**. Replaced by a different place → **No match**. Confirmed rename/rebrand or move → **Renamed / Rebranded** or **Moved** directly; unconfirmed → **Unsure**.
+
+| Record A | Record B | What exists in reality | Label |
+| --- | --- | --- | --- |
+| *Bella Pasta* (temporarily closed) | *Bella Pasta* (open) | Same restaurant, closed for summer renovation | **Match** |
+| *Old Bakery*, Main St 5 | *The Old Bakery*, Main St 5 | Both records refer to the same permanently closed bakery | **Match** |
+| *Old Bakery*, Main St 5 | *Fresh Nails*, Main St 5 | Old Bakery permanently closed; Fresh Nails is a different place at the same address | **No match** |
+| *Lisa's Cafe*, Hauptstr. 10a (same phone & website) | *Anna's Cafe*, Hauptstr. 10a (same phone & website) | Evidence online confirms it is the same cafe after a rename/rebrand | **Renamed / Rebranded** |
+| *Lisa's Cafe*, Hauptstr. 10a (same phone & website) | *Anna's Cafe*, Hauptstr. 10a (same phone & website) | Only Anna's Cafe found; no evidence Lisa's Cafe existed | **Unsure** |
+| *Anna's Cafe*, Lindenstr. 99 | *Anna's Cafe*, Hauptstr. 10a | Website confirms the cafe moved from Lindenstr. 99 to Hauptstr. 10a | **Moved** |
+| *Anna's Cafe*, Lindenstr. 99 | *Anna's Cafe*, Hauptstr. 10a | Only Hauptstr. 10a found on another street; no evidence of Lindenstr. 99 (could be an undocumented move or a wrong address) | **Unsure** |
+
+### 3. Places inside places or on the same site
+
+Keep different destinations apart, even at the exact same address. If both records refer to one combined place on site, pick **Match**.
+
+| Record A | Record B | What exists in reality | Label |
+| --- | --- | --- | --- |
+| *Citizens Bank*, King Rd 1625 | *Citizens Bank ATM*, King Rd 1625 | A bank branch and its ATM | **No match** |
+| *Dr. Su, Cardiologist*, Main St 16 | *St. Anna Hospital*, Main St 16 | A doctor working inside a hospital | **No match** |
+| *Alex Miller - UnitedHealth*, Main St 16 | *UnitedHealth*, Main St 16 | An individual agent inside an agency | **No match** |
+| *Munich Airport* | *Gate A3*, Munich Airport | An airport and one of its gates | **No match** |
+| *Publix Pharmacy*, 5855 Oakland Park | *Publix Super Market*, 5855 Oakland Park | A named pharmacy counter inside a supermarket | **No match** |
+| *Toyota Showroom*, Main St 16 | *Toyota Service and Repair*, Main St 25 | A car dealership showroom and its repair center | **No match** |
+| *Autohaus Schmidt* (brand: Audi), Main St 16 | *Autohaus Schmidt* (brand: Volkswagen), Main St 16 | Two different brand dealerships on site | **No match** |
+| *Autohaus Schmidt* (brand: Audi), Main St 16 | *Autohaus Schmidt* (brand: Volkswagen), Main St 16 | One combined multi-brand dealership on site | **Match** |
+| *Autohaus Schmidt* (brand: Audi), Main St 16 | *Autohaus Schmidt* (brand: Volkswagen), Main St 16 | Cannot confirm whether it is one combined dealership or two different ones | **Unsure** |
+| *Speedway* (taxonomy: gas station) | *Speedway* (taxonomy: convenience store) | One combined gas station and convenience store | **Match** |
+| *Speedway* (taxonomy: gas station) | *Speedway* (taxonomy: convenience store) | Two different places on site (taxonomy separates them) | **No match** |
+
+### 4. Vague records and non-existent places (junk)
+
+A vague record only matches when you can safely tie it to one real place. Records that do not refer to any real place (junk) follow the same logic as any other pair: pick **Match** if both records match each other, and **No match** otherwise.
+
+| Record A | Record B | What exists in reality | Label |
+| --- | --- | --- | --- |
+| *Zapatería*, Av. Españita 601 | *Zapatería Marmar*, Av. Españita 601 | Two shoe shops at 601 (*zapatería* means "shoe shop" in Spanish); Record A is missing detail, so it could refer to either shop | **Unsure** |
+| *Zapatería*, Av. Españita 601 | *Zapatería Marmar*, Av. Españita 601 | Only one shoe shop exists at 601 | **Match** |
+| *Corner Bakery*, 120 Market St | *Sunny Side Bistro*, 120 Market St | Only Corner Bakery exists at 120 Market St; Record B looks normal on paper, but no such place ever existed there | **No match** |
+| *Xyz 999 Test*, 120 Market St | *Sunny Side Bistro*, 120 Market St | Neither record refers to a real place and they do not match each other | **No match** |
+| *Xyz 999 Test*, 120 Market St | *Xyz 999 Test*, 120 Market St | Neither record refers to a real place, but they match each other | **Match** |
+
+## Edge cases
+
+Special patterns that need a closer look:
+
+| Record A | Record B | What exists in reality | Label |
+| --- | --- | --- | --- |
+| *Coinstar*, King Rd 1625 | *Coinstar ATM*, King Rd 1625 | **ATM-only brand:** Coinstar only operates ATMs, with no bank branch | **Match** |
+| *Citizens Bank & ATM*, King Rd 1625 | *Citizens Bank*, King Rd 1625 | **Combined "Bank & ATM" name:** both records refer to the bank branch | **Match** |
+| *Citizens Bank & ATM*, King Rd 1625 | *Citizens Bank ATM*, King Rd 1625 | **Combined name vs. ATM only:** Record B refers only to the ATM, not the branch | **No match** |
+| *Nico: Fries - Burgers*, Main St 8 | *Nico*, Main St 8 (same phone) | **Both absent online:** neither appears on web maps, but the two records clearly match each other (for example, a closed place) | **Match** |
+| *The Neptune*, Undercliff Dr | *Harvester*, 372 Undercliff Dr (same website) | **Local name vs. chain name:** one pub known by both its own name and its chain | **Match** |
+| *Vernon Hills* (brand: Potbelly), 700 Milwaukee Ave | *Potbelly Sandwich Shop*, 700 Milwaukee Ave | **Town used as name (one place):** Record A's name is just the town, but its brand and address clearly point to the same real shop | **Match** |
+| *Leesburg* (brand: Potbelly, Suite 100) | *Leesburg* (brand: Crumbl, Suite 135) | **Town used as name (two places):** two different shops in one building whose record names were replaced by the town | **No match** |
+| *Cafe Dos*, Main St 1625 | *Cafe Dos #2*, Main St 1625 | **Numbered branch (`#2`):** two real branches → **No match**; only one cafe → **Match** | Depends on reality |
+| *Cafe Milano*, phone & website of *Hotel Central* | *Hotel Central*, Main St 10 | **Conflicting record:** Record A is a corrupted mix of details from two different places (for example when two places were accidentally combined). Unlike a vague record that is simply missing detail, it does not cleanly represent either place | **No match** |
+
+For more context on how pairwise matching fits into the Places dataset, see the [Places Guide](/guides/places/).
