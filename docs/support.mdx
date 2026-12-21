@@ -5,26 +5,47 @@ description: Guidelines for community and custom support for the Overture ecosys
 
 ## Community support
 
-We welcome feedback, questions, and bug reports through our [public GitHub repositories](https://github.com/OvertureMaps). 
+We welcome feedback, questions, and bug reports through our [public GitHub repositories](https://github.com/OvertureMaps).
 
 ### Support channels
 
 Use [GitHub Discussions](https://github.com/orgs/OvertureMaps/discussions) for general questions, workflow help, feature suggestions, or broader conversations about Overture.
 
-For specific bug reports (missing entities, geometry problems, duplicate records, country-specific data concerns, or tool issues), file a GitHub Issue in the relevant repository:
-
-- [Data](https://github.com/OvertureMaps/data)
-- [Schema](https://github.com/OvertureMaps/schema)
-- [Explorer](https://github.com/OvertureMaps/explore-site)
-- [Python library](https://github.com/OvertureMaps/overturemaps-py)
+For specific bug reports (missing entities, geometry problems, duplicate records, country-specific data concerns, or tool issues), file a GitHub Issue in the relevant repository.
 
 
-**Filing a good issue.** When reporting a data problem, please include: the Overture release version you're using, a query or code snippet that reproduces the issue, specific entity IDs or bounding boxes where you see the problem, and any relevant screenshots or map views. If you can share a minimal reproducible example, that goes a long way.
+**Filing a good issue.** When reporting a data problem, please include: the Overture release version you're using, a query or code snippet that reproduces the issue, specific IDs or bounding boxes where you see the problem, the feature's `sources` value, and any relevant screenshots or map views. If you can share a minimal reproducible example, that goes a long way.
+
+### How corrections work
+
+Overture doesn't edit individual features by hand. Every feature comes from one or more sources, listed in its `sources` property, and when a source changes, the change carries into a later [monthly release](/release-calendar/).
+
+**Errors in a single feature** (a wrong name, an old address, a closed business, a misplaced road or building) are best fixed at the source. To find a feature's source, open it in [Overture Explorer](https://explore.overturemaps.org) and inspect its `sources`, or look it up by GERS ID with the [Python CLI](https://github.com/OvertureMaps/overturemaps-py):
+
+```bash
+overturemaps gers <GERS ID>
+```
+
+Then correct it where it comes from:
+
+| Source | Where to correct it |
+| --- | --- |
+| OpenStreetMap | Edit the feature in [OpenStreetMap](https://www.openstreetmap.org). |
+| Meta | Update the business's Facebook page. |
+| Microsoft (places) | Update the listing through Bing Places for Business. |
+| Foursquare | Claim the business listing with Foursquare and update it there. |
+| BrightQuery | Update the business's official registration, or contact BrightQuery. |
+| Other providers | Contact the provider named in `sources`. |
+
+
+**Removals and personal information.** For places, Overture can remove a whole feature, or remove a specific phone number, email address, website or social link wherever it appears. Removing a feature doesn't add corrected details. If a feature includes personal information, please don't post it in a public issue: email [data@overturemaps.org](mailto:data@overturemaps.org) instead, and see our [data takedown page](https://overturemaps.org/data-takedown/).
+
+Apps and websites that use Overture data update on their own schedules, so they may show old details for a while after a change reaches Overture.
 
 ### What to expect
+
 We review incoming issues and discussions regularly, but **we cannot guarantee a response or resolution timeline**. Issues that affect data integrity or block common workflows get higher priority.
 
 ## Custom support
 
 If you are interested in more than the free community support, please [contact us](https://overturemaps.org/about/contact-us/) to discuss.
-
