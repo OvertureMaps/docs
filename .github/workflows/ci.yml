@@ -69,7 +69,7 @@ jobs:
           npx --yes wait-on@9 --timeout 60000 http://localhost:3000/
 
       - name: Run accessibility tests
-        uses: lowlysre/pa11y-ci-action@84174759cd514bd3ea3bcaa30dc1798dde81f713 # v1.1.0
+        uses: lowlysre/pa11y-ci-action@0ba782823edbef6de46a06888e9011c3e98b7c57 # v1.2.0
 
   query-tests:
     name: DuckDB query smoke tests
@@ -83,6 +83,6 @@ jobs:
     needs: [unit-tests, a11y, query-tests]
     if: always()
     steps:
-      - uses: lowlydba/are-we-good@6b10e5f2697555fbaf7f8f37ce38d4454c954a4c # v1.2.2
+      - uses: lowlydba/are-we-good@686fbfb20bb075b83b01dde3577a9f1b5e133a19 # v1.2.3
         with:
           jobs: ${{ toJSON(needs) }}
