@@ -1,5 +1,13 @@
 [
   {
+    "title": "How We Built a UK Vet List from Overture Places and OpenStreetMap",
+    "url": "https://scruffsy.com/open-data",
+    "creator": "Scruffsy",
+    "creatorUrl": "https://scruffsy.com/",
+    "release": "November 2026",
+    "tags": ["places", "analysis", "duckdb"]
+  },
+  {
     "title": "city2graph: A Python package to construct a morphological Graph from Overture Maps",
     "url": "https://city2graph.net/examples/morphological_graph_from_overturemaps.html",
     "creator": "Yuta Sato, Geographic Data Science Lab",
