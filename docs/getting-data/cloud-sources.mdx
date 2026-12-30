@@ -12,7 +12,7 @@ Overture's [SpatioTemporal Asset Catalog (STAC)](https://stacspec.org/) is the i
 
 [Overture STAC](https://stac.overturemaps.org/catalog.json) is the machine-readable index for all releases. Overture's own tools, including the Python client and Explorer, read it to stay in sync with the latest release, and yours can too.
 
-The root catalog has a `latest` field naming the current release, the GERS registry manifest, and a child catalog for each release. Within a release, each theme has a catalog with a link to its PMTiles, and each type has a collection with its spatial extent, feature count, and column names. The collection's items point to its GeoParquet files on AWS and Azure. Bridge files and the changelog aren't in the catalog yet; find their paths on their own pages.
+The root catalog has a `latest` field naming the current release, the GERS registry manifest, and a child catalog for each release. Within a release, each theme has a catalog with a link to its PMTiles, and each type has a collection with its spatial extent, feature count, and column names. The collection's items point to its GeoParquet files on AWS and Azure. Each release also has a `changelog` collection for the [data changelog](/gers/changelog/), with one item per Parquet file and a GeoParquet index at `https://stac.overturemaps.org/<RELEASE>/changelog/items.parquet`. Bridge files aren't in the catalog yet. Find their paths on the [bridge files](/gers/bridge-files/) page.
 
 Get the latest release from the command line:
 
